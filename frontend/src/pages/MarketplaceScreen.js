@@ -36,19 +36,22 @@ export default function MarketplaceScreen() {
       {/* Header */}
       <div className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-2xl mx-auto px-4 py-4">
-          <div className="flex items-center gap-3">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => navigate('/')}
-              className="hover:bg-muted interactive focus-ring"
-            >
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
-            <div>
-              <h1 className="text-xl font-medium text-foreground">Marketplace</h1>
-              <p className="text-xs text-muted-foreground">{filteredAssets.length} assets available</p>
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => navigate('/')}
+                className="hover:bg-muted interactive focus-ring"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </Button>
+              <div>
+                <h1 className="text-xl font-medium text-foreground">{t('marketplace.title')}</h1>
+                <p className="text-xs text-muted-foreground">{t('marketplace.assetsAvailable', { count: filteredAssets.length })}</p>
+              </div>
             </div>
+            <LanguageSwitcher variant="ghost" />
           </div>
         </div>
       </div>

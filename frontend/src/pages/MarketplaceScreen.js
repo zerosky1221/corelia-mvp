@@ -120,7 +120,7 @@ export default function MarketplaceScreen() {
                       className={`text-xs font-medium flex items-center gap-1 ${getPriceIndicatorColor(asset.priceIndicator)}`}
                     >
                       {getPriceIndicatorIcon(asset.priceIndicator)}
-                      {asset.priceIndicator}
+                      {t(`priceIndicator.${asset.priceIndicator}`)}
                     </Badge>
                   </div>
                 </div>

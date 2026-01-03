@@ -103,7 +103,7 @@ export default function MarketplaceScreen() {
                     </h3>
                     {asset.status === 'in_deal' && (
                       <Badge variant="secondary" className="text-xs bg-muted/50 text-muted-foreground border-0">
-                        In Deal
+                        {t('marketplace.inDeal')}
                       </Badge>
                     )}
                   </div>

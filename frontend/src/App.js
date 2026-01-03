@@ -8,7 +8,6 @@ import CompletionScreen from '@/pages/CompletionScreen';
 import ListAssetScreen from '@/pages/ListAssetScreen';
 import DealHistoryScreen from '@/pages/DealHistoryScreen';
 import { DealProvider } from '@/context/DealContext';
-import '@/i18n/i18n';
 import '@/App.css';
 
 function App() {

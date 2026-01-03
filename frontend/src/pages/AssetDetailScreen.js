@@ -21,6 +21,7 @@ import {
 export default function AssetDetailScreen() {
   const { id } = useParams();
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { getAssetById, createDeal } = useDeal();
   const asset = getAssetById(id);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
@@ -31,7 +32,7 @@ export default function AssetDetailScreen() {
         <div className="text-center">
           <p className="text-muted-foreground">Asset not found</p>
           <Button onClick={() => navigate('/marketplace')} className="mt-4">
-            Back to Marketplace
+            {t('asset.backToMarketplace')}
           </Button>
         </div>
       </div>

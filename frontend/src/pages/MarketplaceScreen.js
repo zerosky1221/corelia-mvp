@@ -73,7 +73,7 @@ export default function MarketplaceScreen() {
             onClick={() => setFilter('available')}
             className={`interactive focus-ring ${filter === 'available' ? 'bg-primary text-primary-foreground' : 'bg-transparent border-border text-foreground hover:bg-muted'}`}
           >
-            Available
+            {t('marketplace.available')}
           </Button>
           <Button
             variant={filter === 'in_deal' ? 'default' : 'outline'}

@@ -101,3 +101,112 @@
 #====================================================================================================
 # Testing Data - Main Agent and testing sub agent both should log testing data below this section
 #====================================================================================================
+
+user_problem_statement: "Test the Corelia P2P marketplace application thoroughly. The application has these main flows: Entry Screen, Marketplace Screen, Asset Detail Screen, Deal Screen, List Asset Screen, Deal History Screen, and UI/UX verification."
+
+frontend:
+  - task: "Entry Screen Navigation and UI"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/EntryScreen.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Need to test Corelia logo visibility, trust indicators, and navigation buttons to marketplace and list-asset screens"
+
+  - task: "Marketplace Screen Functionality"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/MarketplaceScreen.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Need to test display of 5 assets, filter tabs (All/Available/In Deal), and navigation to asset detail pages"
+
+  - task: "Asset Detail Screen Features"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/AssetDetailScreen.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Need to test asset details display, trust indicators, price fairness badge, Start Deal button, and confirmation dialog with 4 steps"
+
+  - task: "Deal Screen Process Management"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/DealScreen.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Need to test deal parties display, asset info, 4-step progress timeline, current step highlighting, role-based instructions, and step completion flow"
+
+  - task: "List Asset Screen Form"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/ListAssetScreen.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Need to test form fields (name, category, price, description), form submission, navigation back to marketplace, and new asset appearance"
+
+  - task: "Deal History Screen Display"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/pages/DealHistoryScreen.js"
+    stuck_count: 0
+    priority: "high"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Need to test active and completed deals separation, deal card navigation to appropriate screens"
+
+  - task: "UI/UX and Responsive Design"
+    implemented: true
+    working: "NA"
+    file: "/app/frontend/src/index.css"
+    stuck_count: 0
+    priority: "medium"
+    needs_retesting: true
+    status_history:
+      - working: "NA"
+        agent: "testing"
+        comment: "Need to test dark theme colors, hover states, focus states, responsive behavior, and toast notifications"
+
+metadata:
+  created_by: "testing_agent"
+  version: "1.0"
+  test_sequence: 1
+
+test_plan:
+  current_focus:
+    - "Entry Screen Navigation and UI"
+    - "Marketplace Screen Functionality"
+    - "Asset Detail Screen Features"
+    - "Deal Screen Process Management"
+    - "List Asset Screen Form"
+    - "Deal History Screen Display"
+    - "UI/UX and Responsive Design"
+  stuck_tasks: []
+  test_all: true
+  test_priority: "high_first"
+
+agent_communication:
+  - agent: "testing"
+    message: "Starting comprehensive testing of Corelia P2P marketplace application. All main flows and UI components need to be tested as per review request."

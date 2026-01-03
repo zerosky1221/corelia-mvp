@@ -67,18 +67,21 @@ export default function AssetDetailScreen() {
       {/* Header */}
       <div className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-2xl mx-auto px-4 py-4">
-          <div className="flex items-center gap-3">
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => navigate('/marketplace')}
-              className="hover:bg-muted interactive focus-ring"
-            >
-              <ArrowLeft className="w-5 h-5" />
-            </Button>
-            <div>
-              <h1 className="text-xl font-medium text-foreground">Asset Details</h1>
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => navigate('/marketplace')}
+                className="hover:bg-muted interactive focus-ring"
+              >
+                <ArrowLeft className="w-5 h-5" />
+              </Button>
+              <div>
+                <h1 className="text-xl font-medium text-foreground">{t('asset.details')}</h1>
+              </div>
             </div>
+            <LanguageSwitcher variant="ghost" />
           </div>
         </div>
       </div>
@@ -92,14 +95,14 @@ export default function AssetDetailScreen() {
               <h2 className="text-2xl font-medium text-foreground">{asset.name}</h2>
               {asset.status === 'in_deal' && (
                 <Badge variant="secondary" className="bg-muted/50 text-muted-foreground border-0">
-                  In Deal
+                  {t('marketplace.inDeal')}
                 </Badge>
               )}
             </div>
             <div className="flex items-center gap-2 text-sm text-muted-foreground">
               <span>{asset.category}</span>
               <span>•</span>
-              <span>Owner: {asset.owner}</span>
+              <span>{t('asset.owner')}: {asset.owner}</span>
             </div>
           </div>
 
@@ -116,11 +119,11 @@ export default function AssetDetailScreen() {
                 className={`text-xs font-medium flex items-center gap-1 ${getPriceIndicatorColor(asset.priceIndicator)}`}
               >
                 {getPriceIndicatorIcon(asset.priceIndicator)}
-                {asset.priceIndicator}
+                {t(`priceIndicator.${asset.priceIndicator}`)}
               </Badge>
             </div>
             <p className="text-xs text-muted-foreground">
-              AI price fairness indicator
+              {t('priceIndicator.aiFairness')}
             </p>
           </div>
 
@@ -128,43 +131,41 @@ export default function AssetDetailScreen() {
 
           {/* Description */}
           <div>
-            <h3 className="text-sm font-medium text-foreground mb-2">Description</h3>
+            <h3 className="text-sm font-medium text-foreground mb-2">{t('asset.description')}</h3>
             <p className="text-sm text-muted-foreground leading-relaxed">
               {asset.description}
             </p>
           </div>
-
-          <Separator className="bg-border" />
-
-          {/* Trust Indicator */}
-          <div>
-            <h3 className="text-sm font-medium text-foreground mb-3">Trust Indicators</h3>
-            <div className="space-y-2">
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Past Deals</span>
-                <span className="text-foreground font-medium tabular-nums">{asset.pastDeals}</span>
-              </div>
-              <div className="flex items-center justify-between text-sm">
-                <span className="text-muted-foreground">Listing Date</span>
-                <span className="text-foreground font-medium">
-                  {asset.history[0]?.date || 'Recent'}
-                </span>
-              </div>
-            </div>
-          </div>
         </Card>
+
+        {/* Blockchain Verification */}
+        <BlockchainVerification 
+          hash={asset.blockchainHash} 
+          verificationStatus={asset.verificationStatus}
+        />
+
+        {/* Trust Indicators */}
+        <TrustIndicatorCard
+          trustScore={asset.ownerTrustScore}
+          rating={asset.ownerRating}
+          totalDeals={asset.ownerTotalDeals}
+          verificationStatus={asset.verificationStatus}
+        />
 
         {/* History Preview */}
         <Card className="p-6 card-elevated border-border/50">
-          <h3 className="text-sm font-medium text-foreground mb-4">Recent History</h3>
+          <h3 className="text-sm font-medium text-foreground mb-4">{t('asset.recentHistory')}</h3>
           <div className="space-y-3">
             {asset.history.slice(0, 3).map((item, index) => (
               <div key={index} className="flex items-center justify-between text-sm">
                 <div>
-                  <span className="text-foreground font-medium">{item.action}</span>
+                  <span className="text-foreground font-medium">{t(`asset.${item.action.toLowerCase()}`)}</span>
                   <span className="text-muted-foreground ml-2">{item.date}</span>
                 </div>
-                <span className="text-foreground tabular-nums">${item.price.toLocaleString()}</span>
+                <div className="text-right">
+                  <span className="text-foreground tabular-nums">${item.price.toLocaleString()}</span>
+                  <p className="text-xs text-muted-foreground font-mono">{item.hash}</p>
+                </div>
               </div>
             ))}
           </div>

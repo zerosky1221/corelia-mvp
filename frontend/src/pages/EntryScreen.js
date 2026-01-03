@@ -2,7 +2,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
-import { Shield, Lock, CheckCircle2 } from 'lucide-react';
+import { Shield, Lock, CheckCircle2, User } from 'lucide-react';
 import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 export default function EntryScreen() {
@@ -12,7 +12,16 @@ export default function EntryScreen() {
   return (
     <div className="min-h-screen bg-background flex items-center justify-center p-4">
       {/* Language Switcher - Top Right */}
-      <div className="fixed top-4 right-4 z-10">
+      <div className="fixed top-4 right-4 z-10 flex items-center gap-2">
+        <Button
+          variant="ghost"
+          size="icon"
+          onClick={() => navigate('/profile')}
+          className="hover:bg-card interactive focus-ring"
+          title={t('profile.title')}
+        >
+          <User className="w-5 h-5" />
+        </Button>
         <LanguageSwitcher />
       </div>
 

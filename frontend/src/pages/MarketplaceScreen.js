@@ -10,6 +10,7 @@ import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 
 export default function MarketplaceScreen() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { assets } = useDeal();
   const [filter, setFilter] = useState('all'); // all, available, in_deal
 

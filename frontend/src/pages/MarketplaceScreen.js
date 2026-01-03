@@ -130,7 +130,7 @@ export default function MarketplaceScreen() {
                     ${asset.price.toLocaleString()}
                   </div>
                   <div className="text-xs text-muted-foreground mt-0.5">
-                    by {asset.owner}
+                    {t('marketplace.by')} {asset.owner}
                   </div>
                 </div>
               </div>

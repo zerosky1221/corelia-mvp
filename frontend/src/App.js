@@ -7,6 +7,7 @@ import DealScreen from '@/pages/DealScreen';
 import CompletionScreen from '@/pages/CompletionScreen';
 import ListAssetScreen from '@/pages/ListAssetScreen';
 import DealHistoryScreen from '@/pages/DealHistoryScreen';
+import ProfileScreen from '@/pages/ProfileScreen';
 import { DealProvider } from '@/context/DealContext';
 import '@/App.css';
 
@@ -23,6 +24,7 @@ function App() {
             <Route path="/completion/:id" element={<CompletionScreen />} />
             <Route path="/list-asset" element={<ListAssetScreen />} />
             <Route path="/history" element={<DealHistoryScreen />} />
+            <Route path="/profile" element={<ProfileScreen />} />
           </Routes>
         </BrowserRouter>
         <Toaster position="top-center" />

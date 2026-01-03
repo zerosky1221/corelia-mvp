@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from '@/components/ui/sonner';
+import TestScreen from '@/pages/TestScreen';
 import EntryScreen from '@/pages/EntryScreen';
 import MarketplaceScreen from '@/pages/MarketplaceScreen';
 import AssetDetailScreen from '@/pages/AssetDetailScreen';
@@ -16,6 +17,7 @@ function App() {
       <div className="App">
         <BrowserRouter>
           <Routes>
+            <Route path="/test" element={<TestScreen />} />
             <Route path="/" element={<EntryScreen />} />
             <Route path="/marketplace" element={<MarketplaceScreen />} />
             <Route path="/asset/:id" element={<AssetDetailScreen />} />

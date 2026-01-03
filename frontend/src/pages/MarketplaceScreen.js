@@ -65,7 +65,7 @@ export default function MarketplaceScreen() {
             onClick={() => setFilter('all')}
             className={`interactive focus-ring ${filter === 'all' ? 'bg-primary text-primary-foreground' : 'bg-transparent border-border text-foreground hover:bg-muted'}`}
           >
-            All
+            {t('common.all')}
           </Button>
           <Button
             variant={filter === 'available' ? 'default' : 'outline'}

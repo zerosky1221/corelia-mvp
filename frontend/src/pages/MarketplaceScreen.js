@@ -111,7 +111,7 @@ export default function MarketplaceScreen() {
                   <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
                     <span>{asset.category}</span>
                     <span>•</span>
-                    <span>{asset.pastDeals} past deals</span>
+                    <span>{t('marketplace.pastDeals', { count: asset.pastDeals })}</span>
                   </div>
                   
                   <div className="flex items-center gap-2">

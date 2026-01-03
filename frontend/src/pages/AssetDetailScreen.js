@@ -179,7 +179,7 @@ export default function AssetDetailScreen() {
             className="w-full h-12 bg-primary hover:bg-primary/90 text-primary-foreground font-medium interactive focus-ring disabled:opacity-50 disabled:cursor-not-allowed"
             size="lg"
           >
-            {asset.status === 'in_deal' ? 'Currently in Deal' : 'Start Deal'}
+            {asset.status === 'in_deal' ? t('asset.currentlyInDeal') : t('asset.startDeal')}
           </Button>
           
           <Button
@@ -188,7 +188,7 @@ export default function AssetDetailScreen() {
             className="w-full h-12 bg-transparent border-border hover:bg-card text-foreground font-normal interactive focus-ring"
             size="lg"
           >
-            Back to Marketplace
+            {t('asset.backToMarketplace')}
           </Button>
         </div>
       </div>
@@ -199,10 +199,10 @@ export default function AssetDetailScreen() {
           <DialogHeader>
             <DialogTitle className="text-foreground flex items-center gap-2">
               <AlertCircle className="w-5 h-5 text-primary" />
-              Confirm Deal Initiation
+              {t('deal.confirmInitiation')}
             </DialogTitle>
             <DialogDescription className="text-muted-foreground leading-relaxed">
-              Starting a deal will begin a 4-step protected process:
+              {t('deal.startingDealWillBegin')}
             </DialogDescription>
           </DialogHeader>
           
@@ -212,8 +212,8 @@ export default function AssetDetailScreen() {
                 1
               </div>
               <div>
-                <p className="text-foreground font-medium">Asset Locked</p>
-                <p className="text-muted-foreground text-xs">Seller locks the asset in escrow</p>
+                <p className="text-foreground font-medium">{t('deal.step1')}</p>
+                <p className="text-muted-foreground text-xs">{t('deal.step1Desc')}</p>
               </div>
             </div>
             
@@ -222,8 +222,8 @@ export default function AssetDetailScreen() {
                 2
               </div>
               <div>
-                <p className="text-foreground font-medium">Payment Pending</p>
-                <p className="text-muted-foreground text-xs">You send payment confirmation</p>
+                <p className="text-foreground font-medium">{t('deal.step2')}</p>
+                <p className="text-muted-foreground text-xs">{t('deal.step2Desc')}</p>
               </div>
             </div>
             
@@ -232,8 +232,8 @@ export default function AssetDetailScreen() {
                 3
               </div>
               <div>
-                <p className="text-foreground font-medium">Confirmation</p>
-                <p className="text-muted-foreground text-xs">Both parties verify the exchange</p>
+                <p className="text-foreground font-medium">{t('deal.step3')}</p>
+                <p className="text-muted-foreground text-xs">{t('deal.step3Desc')}</p>
               </div>
             </div>
             
@@ -242,14 +242,14 @@ export default function AssetDetailScreen() {
                 4
               </div>
               <div>
-                <p className="text-foreground font-medium">Completed</p>
-                <p className="text-muted-foreground text-xs">Asset transferred to you</p>
+                <p className="text-foreground font-medium">{t('deal.step4')}</p>
+                <p className="text-muted-foreground text-xs">{t('deal.step4Desc')}</p>
               </div>
             </div>
           </div>
           
           <div className="bg-muted/30 rounded-lg p-3 text-xs text-muted-foreground leading-relaxed">
-            All actions are protected by Corelia's escrow system. The deal can be reviewed if issues arise.
+            {t('deal.protectionNotice')}
           </div>
 
           <DialogFooter className="flex-col sm:flex-row gap-2">
@@ -258,13 +258,13 @@ export default function AssetDetailScreen() {
               onClick={() => setShowConfirmDialog(false)}
               className="w-full sm:w-auto bg-transparent border-border hover:bg-muted text-foreground interactive focus-ring"
             >
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button
               onClick={handleConfirmDeal}
               className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground interactive focus-ring"
             >
-              Initiate Deal
+              {t('deal.initiateDeal')}
             </Button>
           </DialogFooter>
         </DialogContent>

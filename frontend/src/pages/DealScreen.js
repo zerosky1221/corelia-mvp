@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { useTranslation } from 'react-i18next';
 import { useDeal } from '@/context/DealContext';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '@/components/ui/separator';
-import { CheckCircle2, Clock, AlertCircle } from 'lucide-react';
+import { CheckCircle2, Clock, AlertCircle, ArrowLeft, Home } from 'lucide-react';
 import { toast } from 'sonner';
+import { LanguageSwitcher } from '@/components/LanguageSwitcher';
 import {
   Dialog,
   DialogContent,
@@ -19,10 +21,11 @@ import {
 export default function DealScreen() {
   const { id } = useParams();
   const navigate = useNavigate();
-  const { getDealById, updateDealStep, completeDeal, userRole } = useDeal();
+  const { t } = useTranslation();
+  const { getDealById, updateDealStep, completeDeal, getUserRole } = useDeal();
   const deal = getDealById(id);
   const [showConfirmDialog, setShowConfirmDialog] = useState(false);
-  const [actionType, setActionType] = useState(''); // Type of action to confirm
+  const [actionType, setActionType] = useState('');
 
   useEffect(() => {
     if (!deal) {
@@ -34,7 +37,7 @@ export default function DealScreen() {
     return null;
   }
 
-  const currentStepData = deal.steps[deal.currentStep - 1];
+  const userRole = getUserRole(id);
   const isBuyer = deal.buyerRole;
 
   const getStepStatus = (step) => {
@@ -62,30 +65,22 @@ export default function DealScreen() {
 
   const getInstructions = () => {
     if (deal.status === 'completed') {
-      return 'Deal completed successfully. Both parties have confirmed the transfer.';
+      return t('deal.dealCompleted');
     }
 
     if (deal.status === 'disputed') {
-      return 'This deal is under review by Corelia protection system. Please wait for resolution.';
+      return t('deal.dealDisputed');
     }
 
     switch (deal.currentStep) {
       case 1:
-        return isBuyer
-          ? 'Waiting for seller to lock the asset in escrow. You will be notified when ready.'
-          : 'Please confirm that you have locked the asset in escrow. This protects both parties.';
+        return isBuyer ? t('deal.sellerWaiting') : t('deal.sellerConfirm');
       case 2:
-        return isBuyer
-          ? 'Send payment to the seller and confirm when completed. Asset remains in escrow.'
-          : 'Waiting for buyer to send payment. Asset is safely locked in escrow.';
+        return isBuyer ? t('deal.buyerSendPayment') : t('deal.buyerWaitingPayment');
       case 3:
-        return isBuyer
-          ? 'Waiting for seller to confirm payment receipt. The transfer will proceed after confirmation.'
-          : 'Please confirm that you have received the payment from the buyer.';
+        return isBuyer ? t('deal.buyerWaitingConfirm') : t('deal.sellerConfirmPayment');
       case 4:
-        return isBuyer
-          ? 'Confirm receipt of the asset to complete the deal.'
-          : 'Waiting for buyer to confirm asset receipt. Deal is almost complete.';
+        return isBuyer ? t('deal.buyerConfirmAsset') : t('deal.sellerWaitingAssetConfirm');
       default:
         return 'Processing...';
     }
@@ -96,13 +91,13 @@ export default function DealScreen() {
     
     switch (deal.currentStep) {
       case 1:
-        return !isBuyer; // Only seller can lock asset
+        return !isBuyer;
       case 2:
-        return isBuyer; // Only buyer can confirm payment
+        return isBuyer;
       case 3:
-        return !isBuyer; // Only seller can confirm payment received
+        return !isBuyer;
       case 4:
-        return isBuyer; // Only buyer can confirm asset received
+        return isBuyer;
       default:
         return false;
     }
@@ -111,15 +106,15 @@ export default function DealScreen() {
   const getActionLabel = () => {
     switch (deal.currentStep) {
       case 1:
-        return 'Confirm Asset Locked';
+        return t('deal.confirmAssetLocked');
       case 2:
-        return 'Confirm Payment Sent';
+        return t('deal.confirmPaymentSent');
       case 3:
-        return 'Confirm Payment Received';
+        return t('deal.confirmPaymentReceived');
       case 4:
-        return 'Confirm Asset Received';
+        return t('deal.confirmAssetReceived');
       default:
-        return 'Continue';
+        return t('common.continue');
     }
   };
 
@@ -131,16 +126,16 @@ export default function DealScreen() {
   const handleConfirmAction = () => {
     if (deal.currentStep === 4) {
       completeDeal(deal.id);
-      toast.success('Deal completed successfully', {
-        description: 'Asset has been transferred safely.',
+      toast.success(t('toast.dealCompletedSuccess'), {
+        description: t('toast.assetTransferred'),
       });
       setTimeout(() => {
         navigate(`/completion/${deal.id}`);
       }, 500);
     } else {
       updateDealStep(deal.id, deal.currentStep, 'completed');
-      toast.success('Step completed', {
-        description: 'Moving to next step...',
+      toast.success(t('toast.stepCompleted'), {
+        description: t('toast.movingToNext'),
       });
     }
     setShowConfirmDialog(false);
@@ -151,17 +146,31 @@ export default function DealScreen() {
       {/* Header */}
       <div className="border-b border-border bg-card/50 backdrop-blur-sm sticky top-0 z-10">
         <div className="max-w-2xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <div>
-              <h1 className="text-xl font-medium text-foreground">Deal in Progress</h1>
-              <p className="text-xs text-muted-foreground">Step {deal.currentStep} of {deal.totalSteps}</p>
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-3">
+              <Button
+                variant="ghost"
+                size="icon"
+                onClick={() => navigate('/')}
+                className="hover:bg-muted interactive focus-ring"
+                title={t('common.back')}
+              >
+                <Home className="w-5 h-5" />
+              </Button>
+              <div>
+                <h1 className="text-xl font-medium text-foreground">{t('deal.inProgress')}</h1>
+                <p className="text-xs text-muted-foreground">{t('deal.stepOf', { current: deal.currentStep, total: deal.totalSteps })}</p>
+              </div>
             </div>
-            <Badge 
-              variant="secondary" 
-              className="bg-[hsl(var(--waiting))]/10 text-[hsl(var(--waiting))] border-0"
-            >
-              Active
-            </Badge>
+            <div className="flex items-center gap-2">
+              <Badge 
+                variant="secondary" 
+                className="bg-[hsl(var(--waiting))]/10 text-[hsl(var(--waiting))] border-0"
+              >
+                {t('deal.active')}
+              </Badge>
+              <LanguageSwitcher variant="ghost" />
+            </div>
           </div>
         </div>
       </div>
@@ -169,20 +178,20 @@ export default function DealScreen() {
       <div className="max-w-2xl mx-auto px-4 py-6 space-y-6">
         {/* Deal Parties */}
         <Card className="p-6 card-elevated border-border/50">
-          <h3 className="text-sm font-medium text-foreground mb-4">Deal Parties</h3>
+          <h3 className="text-sm font-medium text-foreground mb-4">{t('deal.dealParties')}</h3>
           <div className="grid grid-cols-2 gap-4">
             <div>
-              <p className="text-xs text-muted-foreground mb-1">Buyer</p>
+              <p className="text-xs text-muted-foreground mb-1">{t('deal.buyer')}</p>
               <p className="text-sm text-foreground font-medium">
                 {deal.buyer}
-                {isBuyer && <span className="text-primary ml-1">(You)</span>}
+                {isBuyer && <span className="text-primary ml-1">{t('deal.you')}</span>}
               </p>
             </div>
             <div>
-              <p className="text-xs text-muted-foreground mb-1">Seller</p>
+              <p className="text-xs text-muted-foreground mb-1">{t('deal.seller')}</p>
               <p className="text-sm text-foreground font-medium">
                 {deal.seller}
-                {!isBuyer && <span className="text-primary ml-1">(You)</span>}
+                {!isBuyer && <span className="text-primary ml-1">{t('deal.you')}</span>}
               </p>
             </div>
           </div>
@@ -190,7 +199,7 @@ export default function DealScreen() {
           <Separator className="bg-border my-4" />
           
           <div>
-            <p className="text-xs text-muted-foreground mb-1">Asset</p>
+            <p className="text-xs text-muted-foreground mb-1">{t('completion.asset')}</p>
             <p className="text-base text-foreground font-medium">{deal.asset.name}</p>
             <p className="text-sm text-muted-foreground mt-0.5">{deal.asset.category}</p>
           </div>
@@ -198,7 +207,7 @@ export default function DealScreen() {
           <Separator className="bg-border my-4" />
           
           <div className="flex items-baseline justify-between">
-            <p className="text-xs text-muted-foreground">Deal Amount</p>
+            <p className="text-xs text-muted-foreground">{t('deal.dealAmount')}</p>
             <p className="text-xl text-foreground font-medium tabular-nums">
               ${deal.asset.price.toLocaleString()}
             </p>
@@ -207,7 +216,7 @@ export default function DealScreen() {
 
         {/* Progress Timeline */}
         <Card className="p-6 card-elevated border-border/50">
-          <h3 className="text-sm font-medium text-foreground mb-6">Deal Progress</h3>
+          <h3 className="text-sm font-medium text-foreground mb-6">{t('deal.dealProgress')}</h3>
           <div className="space-y-6">
             {deal.steps.map((step, index) => {
               const status = getStepStatus(step);
@@ -238,17 +247,17 @@ export default function DealScreen() {
                             ? 'text-foreground'
                             : 'text-muted-foreground'
                         }`}>
-                          {step.label}
+                          {t(`deal.step${step.id}`)}
                         </p>
                         {status === 'active' && (
                           <Badge variant="outline" className="border-primary text-primary bg-primary/5 text-xs">
-                            Current
+                            {t('deal.current')}
                           </Badge>
                         )}
                       </div>
                       {step.timestamp && (
                         <p className="text-xs text-muted-foreground">
-                          Completed {new Date(step.timestamp).toLocaleString()}
+                          {new Date(step.timestamp).toLocaleString()}
                         </p>
                       )}
                     </div>
@@ -269,7 +278,7 @@ export default function DealScreen() {
             )}
             <div className="flex-1">
               <h3 className="text-sm font-medium text-foreground mb-2">
-                {canTakeAction() ? 'Action Required' : 'Waiting'}
+                {canTakeAction() ? t('deal.actionRequired') : t('deal.waiting')}
               </h3>
               <p className="text-sm text-muted-foreground leading-relaxed">
                 {getInstructions()}
@@ -294,8 +303,7 @@ export default function DealScreen() {
         {/* Safety Notice */}
         <div className="bg-muted/20 rounded-lg p-4 border border-border/50">
           <p className="text-xs text-muted-foreground leading-relaxed">
-            All actions are irreversible and protected by Corelia escrow. If any issues arise, 
-            the deal can be reviewed by our protection system.
+            {t('deal.irreversibleNotice')}
           </p>
         </div>
       </div>
@@ -304,16 +312,16 @@ export default function DealScreen() {
       <Dialog open={showConfirmDialog} onOpenChange={setShowConfirmDialog}>
         <DialogContent className="bg-card border-border max-w-md">
           <DialogHeader>
-            <DialogTitle className="text-foreground">Confirm Action</DialogTitle>
+            <DialogTitle className="text-foreground">{t('deal.confirmAction')}</DialogTitle>
             <DialogDescription className="text-muted-foreground leading-relaxed">
-              Are you sure you want to proceed with this action? This step cannot be undone.
+              {t('deal.confirmActionDesc')}
             </DialogDescription>
           </DialogHeader>
           
           <div className="bg-muted/30 rounded-lg p-4 my-4">
             <p className="text-sm text-foreground font-medium mb-1">{actionType}</p>
             <p className="text-xs text-muted-foreground leading-relaxed">
-              By confirming, you acknowledge that you have completed this step of the deal process.
+              {t('deal.acknowledgeStep')}
             </p>
           </div>
 
@@ -323,13 +331,13 @@ export default function DealScreen() {
               onClick={() => setShowConfirmDialog(false)}
               className="w-full sm:w-auto bg-transparent border-border hover:bg-muted text-foreground interactive focus-ring"
             >
-              Cancel
+              {t('common.cancel')}
             </Button>
             <Button
               onClick={handleConfirmAction}
               className="w-full sm:w-auto bg-primary hover:bg-primary/90 text-primary-foreground interactive focus-ring"
             >
-              Confirm
+              {t('common.confirm')}
             </Button>
           </DialogFooter>
         </DialogContent>

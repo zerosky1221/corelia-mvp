@@ -1,4 +1,3 @@
-import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from '@/components/ui/sonner';
 import EntryScreen from '@/pages/EntryScreen';
@@ -9,6 +8,7 @@ import CompletionScreen from '@/pages/CompletionScreen';
 import ListAssetScreen from '@/pages/ListAssetScreen';
 import DealHistoryScreen from '@/pages/DealHistoryScreen';
 import { DealProvider } from '@/context/DealContext';
+import '@/i18n/i18n';
 import '@/App.css';
 
 function App() {
